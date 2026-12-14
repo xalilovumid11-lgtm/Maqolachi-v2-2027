@@ -1,0 +1,79 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqolachi AI 2027</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  padding: 25px;
+}
+main {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Maqolachi AI 2027</h1>
+<p>Ilmiy maqolalar yaratish platformasi</p>
+
+<label>Maqola mavzusi</label>
+<input id="topic" placeholder="Mavzuni kiriting">
+
+<label>Maqola tili</label>
+<select id="lang">
+<option>O‘zbekcha</option>
+<option>Русский</option>
+<option>English</option>
+</select>
+
+<label>Maqola turi</label>
+<select>
+<option>IMRAD</option>
+<option>Review</option>
+<option>Tezis</option>
+</select>
+
+<button onclick="createPlan()">Maqola rejasini yaratish</button>
+
+<textarea id="result" rows="15"></textarea>
+</main>
+
+<script>
+function createPlan() {
+  const topic = document.getElementById("topic").value.trim();
+  if (!topic) {
+    alert("Mavzuni kiriting");
+    return;
+  }
+  const lang = document.getElementById("lang").value;
+  const plans = {
+    "O‘zbekcha": "Annotatsiya\nKalit so‘zlar\nKirish\nAdabiyotlar tahlili\nMetodologiya\nNatijalar\nMuhokama\nXulosa\nAdabiyotlar",
+    "Русский": "Аннотация\nКлючевые слова\nВведение\nОбзор литературы\nМетодология\nРезультаты\nОбсуждение\nЗаключение\nЛитература",
+    "English": "Abstract\nKeywords\nIntroduction\nLiterature review\nMethods\nResults\nDiscussion\nConclusion\nReferences"
+  };
+  document.getElementById("result").value =
+    topic + "\n\n" + plans[lang];
+}
+</script>
+</body>
+</html>
